@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project X — Learning Platform</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            color: #20243a;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 8%;
+            background: white;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+            color: #5146d8;
+        }
+
+        button {
+            border: none;
+            border-radius: 10px;
+            padding: 12px 18px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .language {
+            background: #eeeeff;
+            color: #5146d8;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 70px auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .tag {
+            color: #5146d8;
+            font-weight: bold;
+        }
+
+        h1 {
+            font-size: 45px;
+            margin: 20px 0;
+        }
+
+        .description {
+            color: #687087;
+            font-size: 18px;
+            line-height: 1.6;
+            max-width: 650px;
+            margin: auto;
+        }
+
+        .start {
+            margin-top: 30px;
+            background: #5146d8;
+            color: white;
+            padding: 16px 28px;
+        }
+
+        .card {
+            background: white;
+            max-width: 650px;
+            margin: 55px auto;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px #20243a10;
+        }
+
+        .card h2 {
+            color: #5146d8;
+        }
+
+        footer {
+            text-align: center;
+            color: #8990a5;
+            padding: 30px;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 34px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">PROJECT X</div>
+    <button class="language" onclick="changeLanguage()">
+        Қазақша
+    </button>
+</header>
+
+<main>
+    <p class="tag" id="tag">YOUR PERSONAL LEARNING JOURNEY</p>
+
+    <h1 id="title">Открой свой потенциал</h1>
+
+    <p class="description" id="description">
+        Найди пробелы в знаниях, пойми свои ошибки
+        и получи индивидуальный маршрут обучения.
+    </p>
+
+    <button class="start" id="start" onclick="startTest()">
+        Начать диагностику
+    </button>
+
+    <div class="card">
+        <h2 id="cardTitle">Химия · 7–9 классы</h2>
+        <p id="cardText">
+            Не просто проверка ответов.
+            Мы помогаем понять, почему возникла ошибка.
+        </p>
+    </div>
+</main>
+
+<footer>
+    Project X · Adaptive Learning Platform
+</footer>
+
+<script>
+    let kazakh = false;
+
+    function changeLanguage() {
+        kazakh = !kazakh;
+
+        document.querySelector(".language").textContent =
+            kazakh ? "Русский" : "Қазақша";
+
+        document.getElementById("tag").textContent =
+            kazakh ? "СЕНІҢ ЖЕКЕ ОҚУ ЖОЛЫҢ" :
+            "YOUR PERSONAL LEARNING JOURNEY";
+
+        document.getElementById("title").textContent =
+            kazakh ? "Өз әлеуетіңді аш" :
+            "Открой свой потенциал";
+
+        document.getElementById("description").textContent =
+            kazakh ? "Білімдегі олқылықтарды анықта, қателеріңді түсін және жеке оқу бағытын ал." :
+            "Найди пробелы в знаниях, пойми свои ошибки и получи индивидуальный маршрут обучения.";
+
+        document.getElementById("start").textContent =
+            kazakh ? "Диагностиканы бастау" : "Начать диагностику";
+
+        document.getElementById("cardTitle").textContent =
+            kazakh ? "Химия · 7–9 сыныптар" : "Химия · 7–9 классы";
+
+        document.getElementById("cardText").textContent =
+            kazakh ? "Бұл жай ғана жауаптарды тексеру емес. Біз қатенің себебін түсінуге көмектесеміз." :
+            "Не просто проверка ответов. Мы помогаем понять, почему возникла ошибка.";
+    }
+
+    function startTest() {
+        alert("Скоро здесь появится наша диагностика по химии!");
+    }
+</script>
+
+</body>
+</html>
