@@ -1,268 +1,375 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FutureMind</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FutureMind</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-    body {
-      font-family: Arial, sans-serif;
-      background: #f5f6fc;
-      color: #20243a;
-      min-height: 100vh;
-    }
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f6fc;
+  color: #20243a;
+  min-height: 100vh;
+}
 
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 24px 8%;
-    }
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 8%;
+}
 
-    .logo {
-      font-size: 26px;
-      font-weight: bold;
-      color: #5146d8;
-    }
+.logo {
+  font-size: 26px;
+  font-weight: bold;
+  color: #5146d8;
+}
 
-    .language button {
-      border: none;
-      background: transparent;
-      padding: 8px;
-      cursor: pointer;
-      font-size: 15px;
-      color: #777;
-    }
+.language button {
+  border: none;
+  background: transparent;
+  padding: 8px;
+  cursor: pointer;
+  font-size: 15px;
+  color: #777;
+}
 
-    .language button.active {
-      color: #5146d8;
-      font-weight: bold;
-    }
+.language button.active {
+  color: #5146d8;
+  font-weight: bold;
+}
 
-    main {
-      max-width: 1100px;
-      margin: 65px auto;
-      padding: 20px;
-    }
+main {
+  max-width: 850px;
+  margin: 45px auto;
+  padding: 20px;
+}
 
-    .hero {
-      text-align: center;
-      margin-bottom: 55px;
-    }
+.hero {
+  text-align: center;
+  margin-bottom: 40px;
+}
 
-    .tag {
-      display: inline-block;
-      background: #e9e7ff;
-      color: #5146d8;
-      padding: 10px 17px;
-      border-radius: 30px;
-      font-size: 14px;
-      margin-bottom: 24px;
-    }
+.hero h1 {
+  font-size: clamp(34px, 6vw, 52px);
+  margin-bottom: 15px;
+}
 
-    h1 {
-      font-size: clamp(36px, 6vw, 62px);
-      line-height: 1.15;
-      margin-bottom: 20px;
-    }
+.hero p {
+  color: #777b8e;
+  line-height: 1.6;
+}
 
-    .hero p {
-      color: #777b8e;
-      font-size: 18px;
-      line-height: 1.7;
-      max-width: 650px;
-      margin: auto;
-    }
+.card {
+  background: white;
+  border-radius: 24px;
+  padding: 32px;
+  box-shadow: 0 12px 40px rgba(40,40,90,.07);
+}
 
-    .card {
-      background: white;
-      border-radius: 24px;
-      padding: 38px;
-      max-width: 700px;
-      margin: auto;
-      box-shadow: 0 12px 40px rgba(40, 40, 90, 0.07);
-    }
+.card h2 {
+  margin-bottom: 15px;
+}
 
-    .card h2 {
-      font-size: 27px;
-      margin-bottom: 14px;
-    }
+select {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #dedfee;
+  border-radius: 12px;
+  font-size: 16px;
+  margin: 15px 0 25px;
+  background: white;
+}
 
-    .card p {
-      color: #777b8e;
-      line-height: 1.6;
-      margin-bottom: 28px;
-    }
+.topics {
+  display: grid;
+  gap: 12px;
+  margin: 20px 0;
+}
 
-    label {
-      display: block;
-      margin-bottom: 12px;
-      font-weight: bold;
-    }
+.topic {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  border: 1px solid #e5e5f0;
+  border-radius: 12px;
+  cursor: pointer;
+}
 
-    select {
-      width: 100%;
-      padding: 15px;
-      border: 1px solid #dedfee;
-      border-radius: 12px;
-      font-size: 16px;
-      background: white;
-      margin-bottom: 20px;
-    }
+.topic:has(input:checked) {
+  border-color: #5146d8;
+  background: #f2f0ff;
+}
 
-    .start {
-      width: 100%;
-      padding: 17px;
-      border: none;
-      border-radius: 12px;
-      background: #5146d8;
-      color: white;
-      font-size: 16px;
-      cursor: pointer;
-    }
+.topic input {
+  width: 18px;
+  height: 18px;
+  accent-color: #5146d8;
+}
 
-    .start:hover {
-      background: #4035bd;
-    }
+button.start {
+  width: 100%;
+  padding: 17px;
+  border: none;
+  border-radius: 12px;
+  background: #5146d8;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 15px;
+}
 
-    .note {
-      text-align: center;
-      color: #999;
-      font-size: 13px;
-      margin-top: 22px;
-    }
+button.start:disabled {
+  background: #aaa7d8;
+  cursor: not-allowed;
+}
 
-    footer {
-      text-align: center;
-      padding: 30px;
-      color: #999;
-      font-size: 14px;
-    }
+.hidden {
+  display: none;
+}
 
-    @media (max-width: 600px) {
-      header {
-        padding: 20px;
-      }
+.note {
+  text-align: center;
+  color: #999;
+  font-size: 13px;
+  margin-top: 20px;
+}
 
-      main {
-        margin-top: 30px;
-      }
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #999;
+}
 
-      .card {
-        padding: 25px 20px;
-      }
-    }
-  </style>
+@media(max-width:600px) {
+  .card {
+    padding: 22px 18px;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <div class="logo">FutureMind.</div>
+<header>
+  <div class="logo">FutureMind.</div>
+  <div class="language">
+    <button id="ru" class="active"
+      onclick="setLanguage('ru')">RU</button>
+    <button id="kz"
+      onclick="setLanguage('kz')">KZ</button>
+  </div>
+</header>
 
-    <div class="language">
-      <button id="ru" class="active" onclick="setLanguage('ru')">RU</button>
-      <button id="kz" onclick="setLanguage('kz')">KZ</button>
-    </div>
-  </header>
+<main>
 
-  <main>
-    <section class="hero">
-      <div class="tag" id="tag">Твоя образовательная платформа</div>
+<section class="hero">
+  <h1 id="heading">Открой свой потенциал</h1>
+  <p id="description">
+    Найди пробелы в знаниях и определи свой уровень химии.
+  </p>
+</section>
 
-      <h1 id="heading">Открой свой потенциал</h1>
+<section class="card" id="setup">
 
-      <p id="description">
-        Узнай, что ты уже знаешь, найди пробелы в знаниях
-        и построй собственный путь к успеху.
-      </p>
-    </section>
+  <h2 id="classTitle">Выбери свой класс</h2>
 
-    <section class="card">
-      <h2 id="cardTitle">Начни с химии</h2>
+  <select id="grade" onchange="showTopics()">
+    <option value="7">7 класс</option>
+    <option value="8">8 класс</option>
+    <option value="9">9 класс</option>
+  </select>
 
-      <p id="cardDescription">
-        Пройди диагностику, чтобы определить свои сильные стороны
-        и темы, которые стоит повторить.
-      </p>
+  <h2 id="topicsTitle">Какие темы ты уже прошёл?</h2>
 
-      <label id="classLabel" for="grade">Выбери свой класс</label>
+  <p id="topicsDescription">
+    Отметь только те темы, которые изучал в школе.
+  </p>
 
-      <select id="grade">
-        <option value="7">7 класс</option>
-        <option value="8">8 класс</option>
-        <option value="9">9 класс</option>
-      </select>
+  <div class="topics" id="topics"></div>
 
-      <button class="start" id="startButton" onclick="startTest()">
-        Начать диагностику
-      </button>
+  <button class="start" id="continueButton"
+    onclick="continueTest()" disabled>
+    Продолжить
+  </button>
 
-      <div class="note" id="note">
-        Диагностика по химии · 7–9 классы
-      </div>
-    </section>
-  </main>
+  <div class="note" id="note">
+    Диагностика по химии · 7–9 классы
+  </div>
 
-  <footer>© 2026 FutureMind</footer>
+</section>
 
-  <script>
-    const translations = {
-      ru: {
-        tag: "Твоя образовательная платформа",
-        heading: "Открой свой потенциал",
-        description: "Узнай, что ты уже знаешь, найди пробелы в знаниях и построй собственный путь к успеху.",
-        cardTitle: "Начни с химии",
-        cardDescription: "Пройди диагностику, чтобы определить свои сильные стороны и темы, которые стоит повторить.",
-        classLabel: "Выбери свой класс",
-        startButton: "Начать диагностику",
-        note: "Диагностика по химии · 7–9 классы",
-        alert: "Скоро здесь появится настоящая диагностика по химии!"
-      },
+<section class="card hidden" id="nextStep">
+  <h2 id="nextTitle">Отлично!</h2>
+  <p id="nextDescription"></p>
+  <button class="start" onclick="goBack()" id="backButton">
+    Вернуться к темам
+  </button>
+</section>
 
-      kz: {
-        tag: "Сенің білім беру платформаң",
-        heading: "Өз әлеуетіңді аш",
-        description: "Білгеніңді анықта, білімдегі олқылықтарды тап және өзіңе арналған даму жолын құр.",
-        cardTitle: "Химиядан баста",
-        cardDescription: "Күшті жақтарыңды және қай тақырыптарды қайталау керектігін анықтау үшін диагностикадан өт.",
-        classLabel: "Сыныбыңды таңда",
-        startButton: "Диагностиканы бастау",
-        note: "Химия диагностикасы · 7–9 сыныптар",
-        alert: "Жақында мұнда химия диагностикасы пайда болады!"
-      }
-    };
+</main>
 
-    function setLanguage(language) {
-      const t = translations[language];
+<footer>© 2026 FutureMind</footer>
 
-      document.documentElement.lang = language;
+<script>
 
-      document.getElementById("tag").textContent = t.tag;
-      document.getElementById("heading").textContent = t.heading;
-      document.getElementById("description").textContent = t.description;
-      document.getElementById("cardTitle").textContent = t.cardTitle;
-      document.getElementById("cardDescription").textContent = t.cardDescription;
-      document.getElementById("classLabel").textContent = t.classLabel;
-      document.getElementById("startButton").textContent = t.startButton;
-      document.getElementById("note").textContent = t.note;
+const topicsData = {
+  7: [
+    "Предмет химии. Техника безопасности",
+    "Чистые вещества и смеси",
+    "Разделение смесей",
+    "Физические и химические явления",
+    "Атомы и молекулы",
+    "Химические элементы",
+    "Простые и сложные вещества",
+    "Химические формулы",
+    "Кислород и горение"
+  ],
 
-      document.getElementById("ru").classList.toggle("active", language === "ru");
-      document.getElementById("kz").classList.toggle("active", language === "kz");
-    }
+  8: [
+    "Строение атома",
+    "Периодическая таблица",
+    "Электронные оболочки",
+    "Химическая связь",
+    "Валентность",
+    "Химические формулы",
+    "Уравнения реакций",
+    "Количество вещества",
+    "Молярная масса",
+    "Растворы",
+    "Классы неорганических соединений"
+  ],
 
-    function startTest() {
-      const language = document.documentElement.lang;
-      alert(translations[language].alert);
-    }
-  </script>
+  9: [
+    "Периодический закон",
+    "Строение вещества",
+    "Скорость химических реакций",
+    "Химическое равновесие",
+    "Окислительно-восстановительные реакции",
+    "Кислоты, основания и соли",
+    "Металлы",
+    "Неметаллы",
+    "Органические соединения"
+  ]
+};
+
+let currentLanguage = "ru";
+
+const translations = {
+  ru: {
+    heading: "Открой свой потенциал",
+    description: "Найди пробелы в знаниях и определи свой уровень химии.",
+    classTitle: "Выбери свой класс",
+    topicsTitle: "Какие темы ты уже прошёл?",
+    topicsDescription: "Отметь только те темы, которые изучал в школе.",
+    continue: "Продолжить",
+    note: "Диагностика по химии · 7–9 классы",
+    nextTitle: "Отлично!",
+    nextDescription: "Выбранные темы сохранены для подготовки диагностики.",
+    back: "Вернуться к темам"
+  },
+
+  kz: {
+    heading: "Өз әлеуетіңді аш",
+    description: "Білімдегі олқылықтарды тауып, химиядан деңгейіңді анықта.",
+    classTitle: "Сыныбыңды таңда",
+    topicsTitle: "Қандай тақырыптарды өттің?",
+    topicsDescription: "Мектепте оқыған тақырыптарыңды ғана белгіле.",
+    continue: "Жалғастыру",
+    note: "Химия диагностикасы · 7–9 сыныптар",
+    nextTitle: "Жарайсың!",
+    nextDescription: "Таңдалған тақырыптар диагностикаға дайындалу үшін сақталды.",
+    back: "Тақырыптарға оралу"
+  }
+};
+
+function showTopics() {
+  const grade = document.getElementById("grade").value;
+  const container = document.getElementById("topics");
+
+  container.innerHTML = "";
+
+  topicsData[grade].forEach((topic, index) => {
+    const label = document.createElement("label");
+    label.className = "topic";
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.value = topic;
+    checkbox.addEventListener("change", updateButton);
+
+    const text = document.createElement("span");
+    text.textContent = topic;
+
+    label.appendChild(checkbox);
+    label.appendChild(text);
+    container.appendChild(label);
+  });
+
+  updateButton();
+}
+
+function updateButton() {
+  const checked = document.querySelectorAll(
+    '#topics input:checked'
+  );
+
+  document.getElementById("continueButton").disabled =
+    checked.length === 0;
+}
+
+function continueTest() {
+  const checked = document.querySelectorAll(
+    '#topics input:checked'
+  );
+
+  const selected = Array.from(checked).map(item => item.value);
+
+  document.getElementById("setup").classList.add("hidden");
+  document.getElementById("nextStep").classList.remove("hidden");
+
+  document.getElementById("nextDescription").textContent =
+    "Выбрано тем: " + selected.length + ". " +
+    selected.join(", ");
+
+}
+
+function goBack() {
+  document.getElementById("nextStep").classList.add("hidden");
+  document.getElementById("setup").classList.remove("hidden");
+}
+
+function setLanguage(language) {
+  currentLanguage = language;
+  const t = translations[language];
+
+  document.documentElement.lang = language;
+
+  document.getElementById("heading").textContent = t.heading;
+  document.getElementById("description").textContent = t.description;
+  document.getElementById("classTitle").textContent = t.classTitle;
+  document.getElementById("topicsTitle").textContent = t.topicsTitle;
+  document.getElementById("topicsDescription").textContent = t.topicsDescription;
+  document.getElementById("continueButton").textContent = t.continue;
+  document.getElementById("note").textContent = t.note;
+  document.getElementById("nextTitle").textContent = t.nextTitle;
+  document.getElementById("backButton").textContent = t.back;
+
+  document.getElementById("ru").classList.toggle("active", language === "ru");
+  document.getElementById("kz").classList.toggle("active", language === "kz");
+}
+
+showTopics();
+
+</script>
 
 </body>
 </html>
